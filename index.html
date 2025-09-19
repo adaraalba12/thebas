@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply Staff - Thebas</title>
+  <link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Minecraftia', sans-serif;
+      background: #3a3a3a;
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ffdd55;
+      text-shadow: 3px 3px #000;
+    }
+    form {
+      background: rgba(20, 20, 20, 0.95);
+      padding: 25px;
+      border: 2px solid #ffdd55;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      text-align: left;
+      max-width: 600px;
+      width: 100%;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #ffdd55;
+    }
+    input, textarea, button {
+      margin: 8px 0;
+      padding: 12px;
+      width: 100%;
+      border: 2px solid #555;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Minecraftia', sans-serif;
+      background: #2b2b2b;
+      color: #fff;
+    }
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+    button {
+      background: #ffdd55;
+      border: 2px solid #000;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Apply Staff - Thebas</h1>
+
+  <form id="applyForm">
+    <label>Nombre de Minecraft:</label>
+    <input type="text" name="username" required>
+
+    <label>Edad:</label>
+    <input type="number" name="age" required>
+
+    <label>Correo electrónico:</label>
+    <input type="email" name="email" required>
+
+    <label>Discord:</label>
+    <input type="text" name="discord" required>
+
+    <label>Teléfono (opcional):</label>
+    <input type="text" name="phone">
+
+    <label>País / Zona horaria:</label>
+    <input type="text" name="country" required>
+
+    <label>Disponibilidad horaria:</label>
+    <input type="text" name="availability" required>
+
+    <label>Experiencia previa como staff:</label>
+    <textarea name="experience" required></textarea>
+
+    <label>Puestos y tiempo en otros servidores:</label>
+    <textarea name="positions" required></textarea>
+
+    <label>Razón para querer ser staff en Thebas:</label>
+    <textarea name="reason" required></textarea>
+
+    <label>¿Qué aportarías al servidor?</label>
+    <textarea name="contribution" required></textarea>
+
+    <label>Mini DAFO:</label>
+    <textarea name="fortalezas" placeholder="Fortalezas (F)" required></textarea>
+    <textarea name="debilidades" placeholder="Debilidades (D)" required></textarea>
+    <textarea name="oportunidades" placeholder="Oportunidades (O)" required></textarea>
+    <textarea name="amenazas" placeholder="Amenazas (A)" required></textarea>
+
+    <label>Situación: ¿Cómo manejarías un conflicto entre dos jugadores?</label>
+    <textarea name="conflict" required></textarea>
+
+    <label>Situación: ¿Qué harías si te acusan de favorecer a un amigo?</label>
+    <textarea name="favoritism" required></textarea>
+
+    <label>Situación: ¿Qué harías si otro staff rompe reglas?</label>
+    <textarea name="staffrules" required></textarea>
+
+    <label>Situación: ¿Qué harías si un donador rompe normas?</label>
+    <textarea name="donor" required></textarea>
+
+    <label>Compromiso semanal (horas):</label>
+    <input type="text" name="commitment" required>
+
+    <label>¿Aceptarías capacitación de staff? (Sí/No):</label>
+    <input type="text" name="training" required>
+
+    <label>¿Aceptarías firmar un reglamento interno? (Sí/No):</label>
+    <input type="text" name="rulesign" required>
+
+    <label>¿Has sido baneado antes? (Sí/No, explica):</label>
+    <textarea name="banhistory" required></textarea>
+
+    <button type="submit">Enviar Apply</button>
+  </form>
+
+  <script>
+    document.getElementById("applyForm").addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = {};
+        formData.forEach((value,key)=>data[key]=value);
+
+        const embedMain = {
+          embeds: [{
+            author: { name: "Apply de Staff – Thebas", icon_url: "https://i.ibb.co/6m35jxr/thebas-logo.png" },
+            title: "📋 Nueva Apply recibida",
+            description: "Revisa con atención la información proporcionada por el aspirante.",
+            color: 0xFFD700,
+            thumbnail: { url: "https://i.ibb.co/6m35jxr/thebas-logo.png" },
+            fields: [
+              { name: "<:ticket:1418645307905937542> Información General", value: 
+                `**Nombre:** ${data.username}\n**Edad:** ${data.age}\n**País/Zona horaria:** ${data.country}\n**Disponibilidad:** ${data.availability}`,
+                inline: false },
+              { name: "<:shield:1418645306123358319> Información Confidencial", value: 
+                `**Correo:** ||${data.email}||\n**Discord:** ||${data.discord}||\n**Teléfono:** ${data.phone ? `||${data.phone}||` : "No proporcionado"}`,
+                inline: false },
+              { name: "<:tools:1418645315489107968> Experiencia", value: 
+                `**Experiencia:** ${data.experience}\n**Puestos previos:** ${data.positions}`, inline: false },
+              { name: "<:rocket:1418645311743856762> Motivación y Aportación", value: 
+                `**Razón:** ${data.reason}\n**Aportación:** ${data.contribution}`, inline: false },
+              { name: "Situaciones", value: 
+                `**Conflictos:** ${data.conflict}\n**Favoritismo:** ${data.favoritism}\n**Staff rompiendo reglas:** ${data.staffrules}\n**Donador rompiendo normas:** ${data.donor}`, inline: false },
+              { name: "<:partner:1418645309973725265> Compromiso", value: 
+                `**Horas:** ${data.commitment}\n**Capacitación:** ${data.training}\n**Reglamento:** ${data.rulesign}`, inline: false },
+              { name: "Historial", value: `**Baneos:** ${data.banhistory}`, inline: false }
+            ],
+            footer: { text: "Thebas Server - Apply Staff" },
+            timestamp: new Date()
+          }]
+        };
+
+        const embedDAFO = {
+          embeds: [{
+            author: { name: "Autoevaluación DAFO – Thebas", icon_url: "https://i.ibb.co/6m35jxr/thebas-logo.png" },
+            title: "🧩 Mini DAFO del aspirante",
+            description: "Análisis personal proporcionado por el candidato.",
+            color: 0xFFA500,
+            fields: [
+              { name: "Fortalezas", value: `**Fortalezas:** ${data.fortalezas}`, inline: false },
+              { name: "Debilidades", value: `**Debilidades:** ${data.debilidades}`, inline: false },
+              { name: "Oportunidades", value: `**Oportunidades:** ${data.oportunidades}`, inline: false },
+              { name: "Amenazas", value: `**Amenazas:** ${data.amenazas}`, inline: false }
+            ],
+            footer: { text: "Thebas Server - Autoevaluación DAFO" },
+            timestamp: new Date()
+          }]
+        };
+
+        try{
+            await fetch("https://discord.com/api/webhooks/1418735362242641961/ZhAcA8gR2DJXM1Cj8LJnQQKX-P7HCLAZEHEH-ut8oGOUmiLpNiHAE3F14dsQqdYRM9u5",{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(embedMain)
+            });
+            await fetch("https://discord.com/api/webhooks/1418735362242641961/ZhAcA8gR2DJXM1Cj8LJnQQKX-P7HCLAZEHEH-ut8oGOUmiLpNiHAE3F14dsQqdYRM9u5",{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(embedDAFO)
+            });
+            alert("¡Apply enviada correctamente!");
+            e.target.reset();
+        } catch(err){
+            alert("Error: "+err.message);
+        }
+    });
+  </script>
+</body>
+</html>
